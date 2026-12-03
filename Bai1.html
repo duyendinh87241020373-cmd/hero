@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anh Hùng Javascript vs Rồng Già</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <h1>⚔️ Anh Hùng Javascript vs Rồng Già</h1>
+                <p>Chương 4 JavaScript (Quest 1 → Quest 5 + Bài tập 6) — Giữ nguyên logic JS gốc kết hợp hình ảnh, âm thanh &amp; hiệu ứng chiến đấu</p>
+            </div>
+            <div class="topbar-actions">
+                <button id="btnMute" class="btn btn-secondary" type="button">🔊 Âm Thanh: Bật</button>
+                <a class="btn btn-secondary" href="classic/Bai1.html" target="_blank" rel="noopener">📜 Bản Classic (Gốc)</a>
+            </div>
+        </header>
+
+        <!-- Thiết lập nhân vật (Quest 1 - 4) -->
+        <section class="panel" aria-label="Thiết lập Anh Hùng">
+            <div class="setup-grid">
+                <div class="field">
+                    <label for="heroNameInput">Tên Anh Hùng (name)</label>
+                    <input id="heroNameInput" type="text" value="Đinh Phạm Mỹ Duyên" />
+                </div>
+                <div class="field">
+                    <label for="heroMssvInput">MSSV (mssv)</label>
+                    <input id="heroMssvInput" type="number" value="87241020373" />
+                </div>
+                <div class="field">
+                    <label for="verifyNameInput">Quest 3: Bạn tên gì? (tenNhap)</label>
+                    <input id="verifyNameInput" type="text" value="Đinh Phạm Mỹ Duyên" placeholder="Nhập đúng tên để +5 intel" />
+                </div>
+            </div>
+
+            <label style="font-size:0.8rem;color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Quest 4: Chọn Phân Cấp (luachon)</label>
+            <div class="class-cards">
+                <label class="class-card selected">
+                    <input type="radio" name="classChoice" value="a" checked hidden />
+                    <img src="assets/images/hero-warrior.svg" alt="Chiến Binh" />
+                    <div>
+                        <h3>a. Chiến Binh</h3>
+                        <span>STR +15 | AGI -10 | INT -5</span>
+                    </div>
+                </label>
+                <label class="class-card">
+                    <input type="radio" name="classChoice" value="b" hidden />
+                    <img src="assets/images/hero-assassin.svg" alt="Sát Thủ" />
+                    <div>
+                        <h3>b. Sát Thủ</h3>
+                        <span>STR -15 | AGI +10 | INT +5</span>
+                    </div>
+                </label>
+                <label class="class-card">
+                    <input type="radio" name="classChoice" value="c" hidden />
+                    <img src="assets/images/hero-hunter.svg" alt="Thợ Săn" />
+                    <div>
+                        <h3>c. Thợ Săn</h3>
+                        <span>STR -15 | AGI +15</span>
+                    </div>
+                </label>
+            </div>
+
+            <button id="btnStart" class="btn btn-primary" type="button">🛡️ Khởi Tạo Anh Hùng &amp; Vào Trận</button>
+        </section>
+
+        <!-- Sàn đấu chính (Bài tập 5 & 6) -->
+        <section id="arenaWrapper" class="arena-wrapper" aria-label="Đấu Trường Chiến Đấu">
+            <div id="arenaStage" class="arena-stage">
+                <canvas id="vfxCanvas"></canvas>
+
+                <!-- Thanh máu & Thông tin -->
+                <div class="hud-row">
+                    <div class="fighter-hud hero">
+                        <div class="hud-title">
+                            <span id="hudHeroName" class="hud-name">Nguyễn Mạnh Tuấn</span>
+                            <span id="hudHeroBadge" class="hud-badge">Cấp 5</span>
+                        </div>
+                        <div class="hp-track">
+                            <div id="heroHpTrail" class="hp-trail"></div>
+                            <div id="heroHpFill" class="hp-fill"></div>
+                        </div>
+                        <div class="hp-text">
+                            <span>Máu Anh Hùng</span>
+                            <strong id="heroHpText">105 / 105 HP</strong>
+                        </div>
+                    </div>
+
+                    <div id="turnPill" class="turn-pill">Sẵn sàng</div>
+
+                    <div class="fighter-hud dragon">
+                        <div class="hud-title">
+                            <span class="hud-name">Rồng Già</span>
+                            <span class="hud-badge">Boss • STR 100 • AGI 15 • INT 80</span>
+                        </div>
+                        <div class="hp-track">
+                            <div id="dragonHpTrail" class="hp-trail"></div>
+                            <div id="dragonHpFill" class="hp-fill"></div>
+                        </div>
+                        <div class="hp-text">
+                            <strong id="dragonHpText">600 / 600 HP</strong>
+                            <span>Máu Rồng Già</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhân vật Anh Hùng & Rồng -->
+                <div class="fighters-layer">
+                    <div class="fighter-slot">
+                        <img id="heroSprite" class="hero-sprite" src="assets/images/hero-warrior.svg" alt="Anh Hùng Javascript" />
+                    </div>
+                    <div class="fighter-slot">
+                        <img id="dragonSprite" class="dragon-sprite" src="assets/images/dragon.svg" alt="Rồng Già" />
+                    </div>
+                </div>
+
+                <!-- Màn hình kết quả -->
+                <div id="resultBanner" class="result-banner">
+                    <h2 id="resultTitle">CHIẾN THẮNG!</h2>
+                    <p id="resultDesc"></p>
+                    <button id="btnReplay" class="btn btn-primary" type="button">🔄 Đấu Lại Trận Mới</button>
+                </div>
+            </div>
+
+            <!-- Thanh điều khiển & Chỉ số -->
+            <div class="controls-bar">
+                <div id="statStrip" class="stats-strip"></div>
+                <div class="battle-buttons">
+                    <button id="btnAttack" class="btn btn-attack" type="button">⚔️ Đánh Lượt Tiếp Theo</button>
+                    <button id="btnAuto" class="btn btn-accent" type="button">⚡ Tự Động Đánh</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lịch sử đòn đánh & Nhật ký Quest -->
+        <section class="logs-grid">
+            <div class="log-box">
+                <h3>📜 Lịch Sử Các Đòn Đánh &amp; Né</h3>
+                <div id="combatLog" class="log-list"></div>
+            </div>
+            <div class="log-box">
+                <h3>💻 Kết Quả Logic JS (Quest 1 → 5)</h3>
+                <div id="docOutput" class="doc-output"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="audio.js"></script>
+    <script src="anhhung.js"></script>
+</body>
+</html>

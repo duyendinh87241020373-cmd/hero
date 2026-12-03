@@ -1,0 +1,7 @@
+# Exclude raw lecture videos, PDF, temporary folders, and Office lock files from GitHub Pages repo
+*.mp4
+*.pdf
+_inspect/
+~$*.docx
+.DS_Store
+Thumbs.db
