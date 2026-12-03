@@ -5,8 +5,8 @@
    ============================================================================ */
 
 // Biến toàn cục giữ nguyên đúng tên và kiểu như bài giảng trên lớp
-var name = "Nguyễn Mạnh Tuấn";
-var mssv = 311111223;
+var name = "Đinh Phạm Mỹ Duyên";
+var mssv = 87241020373;
 var level = 1;
 var xp = 0;
 var skillPoints = 5;
